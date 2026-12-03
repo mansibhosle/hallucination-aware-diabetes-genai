@@ -227,3 +227,20 @@ Source: Mansi Bhosle's AI/Data Engineer resume, provided by the project owner. T
 | Abstention threshold | 0.68 |
 
 The existing research background separately reports 79.49% end-to-end accuracy on a 78-question held-out test. Factual accuracy and end-to-end accuracy are distinct reported metrics; the relationship between the 104-question set and the 78-question subset has not been independently checked. The original evaluation artifacts are not included in this repository.
+
+### Metric calculation guide
+
+| Metric | Calculation or interpretation |
+|---|---|
+| Dataset approval rate | 337 / 400 × 100 = 84.25% |
+| Relative hallucination reduction | (19.23 − 12.50) / 19.23 × 100 = 35.00% (rounded) |
+| Absolute hallucination reduction | 19.23 − 12.50 = 6.73 percentage points |
+| Factual accuracy | Correct answers / evaluated answers × 100, subject to the original review rubric |
+| Evidence support | Evidence-supported answers / assessed answers × 100, subject to the original review rubric |
+| End-to-end accuracy | Correct system outcomes / eligible evaluation questions × 100, subject to the original rubric |
+| Retrieval top-k | Five retrieved candidates per query, as reported |
+| Confidence threshold | 0.68 is a decision parameter, not an accuracy metric |
+
+The exact historical denominators for factual accuracy, evidence support and hallucination rates cannot be inferred from the 104-question total. Preserve the original question-level review and configuration before attempting to recompute them. Use the review and scoring instructions above for a new evaluation; do not treat the sample-mode evaluation as historical validation.
+
+**Evidence needed:** original corpus manifest, chunk metadata, fine-tuning review records, adapter/configuration, split manifest, question-level predictions and human review labels.
