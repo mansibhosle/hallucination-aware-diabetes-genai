@@ -205,3 +205,25 @@ The dedicated demo uses fixed scripted questions and a generated sample index. I
 Set a unique strong DEMO_PASSWORD in your local environment (never commit it), then run `docker compose -f compose.demo.yml up --build` and open http://localhost:8501. Stop with `docker compose -f compose.demo.yml down`. Without Docker, use a fresh sample-only checkout with default CPU settings, run `python scripts/bootstrap_demo.py`, then `python -m streamlit run src/ui/secure_demo.py --server.address 127.0.0.1 --server.port 8501`.
 
 This is a restricted local deployment template, not a live cloud deployment or audited security boundary. For external hosting use HTTPS, host-level identity/access controls, rate limiting and managed secrets. Do not expose the unrestricted development API or MLflow. No real patient data or public clinical inference is supported.
+
+## Original academic project results (resume-reported)
+
+Source: Mansi Bhosle's AI/Data Engineer resume, provided by the project owner. These are historical claims from the original academic work, not measurements produced by the current GitHub demo. They have not been independently reproduced or verified.
+
+| Metric | Original resume-reported result |
+|---|---:|
+| Source documents | 27 NIH/NIDDK and CDC sources |
+| Corpus size | ~324,000 words |
+| Searchable chunks | 2,335 |
+| Retrieval depth | Top 5 |
+| Reviewed fine-tuning examples | 400 |
+| Approved examples | 337 (84.25%) |
+| Evaluation question set | 104 questions |
+| Factual accuracy | 77.78% |
+| Evidence support | 87.50% |
+| Hallucination rate, RAG alone | 19.23% |
+| Hallucination rate, full system | 12.50% |
+| Relative hallucination reduction | ~35% |
+| Abstention threshold | 0.68 |
+
+The existing research background separately reports 79.49% end-to-end accuracy on a 78-question held-out test. Factual accuracy and end-to-end accuracy are distinct reported metrics; the relationship between the 104-question set and the 78-question subset has not been independently checked. The original evaluation artifacts are not included in this repository.
