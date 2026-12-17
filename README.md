@@ -4,6 +4,49 @@ An industry-style GenAI/LLMOps research prototype for evidence-grounded diabetes
 
 **Research and education only.** This system is not a medical device or a clinically validated tool. Do not use it for diagnosis, prescribing, individualized medication or insulin dosing, device settings, or emergency decisions. Do not enter real patient information.
 
+## Portfolio overview
+
+This repository is an engineering prototype developed from my M.S. Data Science capstone at City University of Seattle. It focuses on evidence-grounded diabetes knowledge support and explicit abstention rather than answering every question.
+
+### Two distinct implementations
+
+| | Original academic research (historical) | Public repository (runnable) |
+|---|---|---|
+| Generation | Domain-adapted Phi-3 Mini SLM (QLoRA/PEFT) | CPU extractive generation by default; optional private Phi-3 adapter |
+| Retrieval | Sentence-BERT + FAISS; 2,335 chunks, top 5 | Generated sample index; TF-IDF and lexical overlap, reranking |
+| Evaluation | 78-question held-out test, as reported in capstone | Four scripted sample checks; software tests |
+| Reproducibility | Requires private original corpus, adapter, index and review records | Run locally with public dependencies and sample data |
+
+The historical research metrics below are owner-reported, not measurements from the public CPU demo. Neither implementation is clinically validated.
+
+### Demo walkthrough
+
+[Watch the 37-second CPU sample walkthrough (MP4)](docs/media/demo-walkthrough.mp4). This video uses visualized output from an actual local Streamlit AppTest run against FastAPI; it is not a live browser recording. The run exercised an answer, saved feedback, and a safety abstention. No private medical corpus, patient data or model weights were used.
+
+| Evidence-grounded answer & feedback | Safety abstention |
+| --- | --- |
+| ![Actual local answer output capture](docs/media/demo-answer-capture.jpg) | ![Actual local safety abstention output capture](docs/media/demo-abstain-capture.jpg) |
+
+Confidence values in these examples are heuristic scores, not calibrated probabilities. The images are labeled output captures, not browser screenshots.
+
+### Architecture and results at a glance
+
+| Original SLM research architecture | Public repository safety workflow | Historical evaluation results |
+| --- | --- | --- |
+| [![SLM research architecture](docs/media/01_Capstone_SLM_Architecture.png)](docs/media/01_Capstone_SLM_Architecture.png) | [![Public safety workflow](docs/media/02_GitHub_Safety_Workflow.png)](docs/media/02_GitHub_Safety_Workflow.png) | [![Historical research results](docs/media/03_Capstone_Evaluation_Results.png)](docs/media/03_Capstone_Evaluation_Results.png) |
+
+### Engineering highlights
+
+- Modular retrieval, generation, claim-support verification and risk-aware abstention.
+- FastAPI health and readiness endpoints; generic failure messages without exposing raw request data or exception details.
+- Streamlit session-state feedback handling with trace-linked submissions, HTTP error handling and retry support.
+- SQLite interaction recording, duplicate-safe identical feedback retries and aggregate monitoring.
+- Docker, automated tests and GitHub Actions CI.
+
+## Usage rights
+
+This repository is publicly viewable for portfolio and research review. No open-source license is granted. Third-party packages, model artifacts and source materials retain their own terms. Contact the author for permission to reuse original project code or media beyond the permissions already available under applicable law or GitHub's terms.
+
 ## Architecture
 
 ```mermaid

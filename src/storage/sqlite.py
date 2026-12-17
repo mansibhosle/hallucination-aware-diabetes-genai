@@ -15,4 +15,22 @@ def log_interaction(path, payload: dict):
     con.commit(); con.close()
 
 def log_feedback(path, trace_id, rating, comment=""):
-    con=connect(path); con.execute("INSERT INTO feedback(trace_id,created_at,rating,comment) VALUES(?,?,?,?)",(trace_id,datetime.now(timezone.utc).isoformat(),rating,comment)); con.commit(); con.close()
+    con = connect(path)
+    try:
+        # Serialize the check/insert so a retried request cannot create duplicates.
+        con.execute("BEGIN IMMEDIATE")
+        if not con.execute("SELECT 1 FROM interactions WHERE trace_id=?", (trace_id,)).fetchone():
+            con.rollback()
+            return False
+        if not con.execute(
+            "SELECT 1 FROM feedback WHERE trace_id=? AND rating=? AND comment=?",
+            (trace_id, rating, comment),
+        ).fetchone():
+            con.execute(
+                "INSERT INTO feedback(trace_id,created_at,rating,comment) VALUES(?,?,?,?)",
+                (trace_id, datetime.now(timezone.utc).isoformat(), rating, comment),
+            )
+        con.commit()
+        return True
+    finally:
+        con.close()
