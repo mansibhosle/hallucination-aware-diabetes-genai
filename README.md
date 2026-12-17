@@ -21,6 +21,18 @@ The historical research metrics below are owner-reported, not measurements from 
 
 ### Demo walkthrough
 
+**[Watch the capstone application recording (2 minutes 48 seconds, MP4)](docs/media/capstone-demo.mp4)**
+
+This owner-provided recording shows the academic capstone interface configured with Sentence-BERT/FAISS retrieval and the Phi-3 Mini small language model. It demonstrates evidence-grounded responses, heuristic confidence scores, and safety-based abstention on an example individualized dosing request. It is a recording of the original research application, not the publicly runnable lightweight CPU implementation or an independent clinical validation.
+
+| Example evidence-grounded response | Example safety abstention |
+| --- | --- |
+| [![Capstone application screenshot: answer](docs/media/capstone-answer.jpg)](docs/media/capstone-demo.mp4) | [![Capstone application screenshot: abstention](docs/media/capstone-abstain.jpg)](docs/media/capstone-demo.mp4) |
+
+*Screenshots are frames from the owner-provided recording. The video has been compressed and browser chrome cropped out for the portfolio.*
+
+#### Separate public CPU sample demonstration
+
 [Watch the 37-second CPU sample walkthrough (MP4)](docs/media/demo-walkthrough.mp4). This video uses visualized output from an actual local Streamlit AppTest run against FastAPI; it is not a live browser recording. The run exercised an answer, saved feedback, and a safety abstention. No private medical corpus, patient data or model weights were used.
 
 | Evidence-grounded answer & feedback | Safety abstention |
