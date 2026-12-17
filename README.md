@@ -29,7 +29,7 @@ This owner-provided recording shows the academic capstone interface configured w
 | --- | --- |
 | [![Capstone application screenshot: answer](docs/media/capstone-answer.jpg)](docs/media/capstone-demo.mp4) | [![Capstone application screenshot: abstention](docs/media/capstone-abstain.jpg)](docs/media/capstone-demo.mp4) |
 
-*Screenshots are frames from the owner-provided recording. The video has been compressed and browser chrome cropped out for the portfolio.*
+*Screenshots are frames from the owner-provided recording.*
 
 #### Separate public CPU sample demonstration
 
